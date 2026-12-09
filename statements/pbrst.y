@@ -1480,7 +1480,7 @@ void create_diagram() {
       add_parseinfo(" uncovered");
       sprintf(intbuffer, "%d", nt_blocks[i][1]); // show block length
       strcat(D, intbuffer);
-      if (!show_length) strcat(D, ",fontcolor=\"#dddddd\"");
+      if (!show_length) strcat(D, ",fontcolor=\"#aaaaaa\""); // in print, it looks much more visible
       strcat(D, ",fillcolor=white,color=\"#ccccff\",tooltip=\" \"];\n");
     }
     if (nodetype == INTRODUCTION) {
