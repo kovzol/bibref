@@ -1486,7 +1486,7 @@ void create_diagram() {
     if (nodetype == INTRODUCTION) {
       sprintf(intbuffer, "%d", nt_blocks[i][1]); // show block length
       strcat(D, intbuffer);
-      if (!show_length) strcat(D, ",fontcolor=\"#dddddd\"");
+      if (!show_length) strcat(D, ",fontcolor=\"#eeeeee\""); // in print, it looks better
       strcat(D, ",fillcolor=\"#");
       if (intro_declarations>EPS)
         strcat(D, "9999ff");
