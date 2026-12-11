@@ -34,7 +34,7 @@ find_library(pathplan_LIB NAMES libpathplan.a)
 set(CMAKE_CXX_FLAGS "-sUSE_BOOST_HEADERS -sUSE_ZLIB")
 else()
 find_package(Boost CONFIG REQUIRED COMPONENTS filesystem)
-pkg_check_modules(gvc REQUIRED libgvc)
+pkg_check_modules(GVC REQUIRED IMPORTED_TARGET libgvc)
 endif(EMSCRIPTEN)
 
 set(Boost_USE_STATIC_LIBS OFF)
@@ -114,8 +114,8 @@ install(FILES ${HTML_FILES} ${CMAKE_BINARY_DIR}/bibref.data DESTINATION "${CMAKE
 
 else()
 target_include_directories(bibref PRIVATE ${FRIBIDI_INCLUDE_DIRS})
-target_link_libraries(bibref ${sword_LIBRARIES} ${sword_LIBRARIES_folder} ${Boost_LIBRARIES} ${readline_LIBRARIES}
-${gvc_LIBRARIES} ${graphviz_LIBRARIES_folder} ${FRIBIDI_LIBRARIES} ${EXTRA_LIBS})
+target_link_libraries(bibref PRIVATE ${sword_LIBRARIES} ${sword_LIBRARIES_folder} ${Boost_LIBRARIES} ${readline_LIBRARIES}
+ PkgConfig::GVC ${graphviz_LIBRARIES_folder} ${FRIBIDI_LIBRARIES} ${EXTRA_LIBS})
 
 install(
  CODE " set(ENV{SWORD_PATH} \"$ENV{HOME}/.sword\") "

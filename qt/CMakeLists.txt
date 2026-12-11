@@ -59,7 +59,7 @@ set(Boost_USE_STATIC_RUNTIME OFF)
 if (EMSCRIPTEN)
 else()
   find_package(Boost CONFIG REQUIRED COMPONENTS filesystem)
-  pkg_check_modules(gvc REQUIRED libgvc)
+  pkg_check_modules(GVC REQUIRED IMPORTED_TARGET libgvc)
 endif(EMSCRIPTEN)
 
 if(MINGW)
@@ -197,7 +197,7 @@ target_link_libraries(bibref-qt PRIVATE
     ${QTWEBENGINEWIDGETS}
     ${sword_LIBRARIES} ${Boost_LIBRARIES}
     ${ICU_LIBRARIES} ${LIBLZMA_LIBRARIES} ${ZLIB_LIBRARIES} ${BZIP2_LIBRARIES}
-    ${gvc_LIBRARIES} ${EXTRA_LIBS} ${sword_LIBRARIES_folder} ${graphviz_LIBRARIES_folder}
+    PkgConfig::GVC ${EXTRA_LIBS} ${sword_LIBRARIES_folder} ${graphviz_LIBRARIES_folder}
 )
 
 # If not set, XDG_DATA_HOME is set to $HOME:
