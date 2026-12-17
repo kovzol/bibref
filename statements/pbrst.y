@@ -1466,14 +1466,18 @@ void create_diagram() {
           nodetype = INTRODUCTION;
           int intro_start_raw = imin_i + nt_blocks[i][0]; // raw position of the beginning of this intro block
           int nt_headline_start_raw = intervals[0][0]; // raw position of the beginning of NT headline
-          if (intro_start_raw >= nt_headline_start_raw) show_length = true;
+          int nt_headline_end_raw = intervals[0][1];
+          if (intro_start_raw >= nt_headline_start_raw &&
+            intro_start_raw <= nt_headline_end_raw) show_length = true;
           intro_declarations += intervals_data[j]; // compute the number of substrings given for this introduction
           intro_tooltip = fragments[j];
         }
       } else { // it's uncovered (similar situation to the introduction, consider unifying them, TODO)
         int start_raw = imin_i + nt_blocks[i][0]; // raw position of the beginning of this block
         int nt_headline_start_raw = intervals[0][0]; // raw position of the beginning of NT headline
-        if (start_raw >= nt_headline_start_raw) show_length = true;
+        int nt_headline_end_raw = intervals[0][1];
+        if (start_raw >= nt_headline_start_raw &&
+          start_raw <= nt_headline_end_raw) show_length = true;
       }
     }
     if (nodetype == UNCOVERED) { // this NT block is surely an uncovered part by OT
