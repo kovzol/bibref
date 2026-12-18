@@ -1226,7 +1226,7 @@ void create_diagram() {
   strcpy(D, "");
   strcat(D, "digraph {\n");
   strcat(D, " nodesep=0.1;\n"); // a lower number can shorten the edges
-  strcat(D, " node [shape=box,color=\"#8080ff\",style=filled,height=0.4,width=0.4,fontsize=14];\n");
+  strcat(D, " node [shape=box,color=\"#c0c0c0\",style=filled,height=0.4,width=0.4,fontsize=14];\n");
 #define MAX_BLOCKS 100
   int nt_blocks[MAX_BLOCKS][2]; // copies from the coverings, positions and length are stored
   int nt_blocks_n = 0;
@@ -1334,7 +1334,7 @@ void create_diagram() {
         strcat(D, "\"");
       } else {
         add_parseinfo(" unused");
-        strcat(D, "white,color=\"#ccccff\",tooltip=\" \"");
+        strcat(D, "white,tooltip=\" \"");
       }
       strcat(D, "];\n"); // Finish graphviz node.
       add_parseinfo("\n");
@@ -1438,7 +1438,7 @@ void create_diagram() {
             // Compute green lightness, based on difference 0..1 (127: darkest, 255: lightest)
             int lightness = 127 + ((int)(round(intervals_data[j-1]*128)));
             sprintf(intbuffer, "%2x", lightness); // "g" component from rgb
-            strcat(D, ",fillcolor=\"#00");
+            strcat(D, ",color=black,fillcolor=\"#00");
             strcat(D, intbuffer);
             strcat(D, "00\",fontcolor=white];\n");
           }
@@ -1486,12 +1486,14 @@ void create_diagram() {
       sprintf(intbuffer, "%d", nt_blocks[i][1]); // show block length
       strcat(D, intbuffer);
       if (!show_length) strcat(D, ",fontcolor=\"#aaaaaa\""); // in print, it looks much more visible
-      strcat(D, ",fillcolor=white,color=\"#ccccff\",tooltip=\" \"];\n");
+      else strcat(D, ",color=black");
+      strcat(D, ",fillcolor=white,tooltip=\" \"];\n");
     }
     if (nodetype == INTRODUCTION) {
       sprintf(intbuffer, "%d", nt_blocks[i][1]); // show block length
       strcat(D, intbuffer);
       if (!show_length) strcat(D, ",fontcolor=\"#eeeeee\""); // in print, it looks better
+      else strcat(D, ",color=black");
       strcat(D, ",fillcolor=\"#");
       if (intro_declarations>EPS)
         strcat(D, "9999ff");
