@@ -931,8 +931,9 @@ void check_cover(double cover) {
   }
   union_length = imax-imin+1;
   add_parseinfo(", union: [%d,%d]\n", imin, imax);
-  // Extend the union by considering the NT introductions as well (it's important for the diagram):
-  imin_i = imin, imax_i = imax;
+  // Include the full NT headline in the diagram, including uncovered ends.
+  imin_i = imin < intervals[0][0] ? imin : intervals[0][0];
+  imax_i = imax > intervals[0][1] ? imax : intervals[0][1];
   add_parseinfo("%d,%d: debug: NT introduction intervals:", yylineno, yycolumn);
   int intro_intervals = 0;
   for (int i=0; i<iv_counter; i++) {
