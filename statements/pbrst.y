@@ -1090,6 +1090,9 @@ void check_cover(double cover) {
     } else {
       add_parseinfo("%d,%d: info: OT headline interval %d check done I16\n", yylineno, yycolumn, i);
     }
+    // Include uncovered parts of the OT headline in the diagram.
+    if (ot_headline_start < oimin) oimin = ot_headline_start;
+    if (ot_headline_end > oimax) oimax = ot_headline_end;
     // Register fragments for the OT books:
     oimins[i-1] = oimin, oimaxs[i-1] = oimax;
     int ounion_length = oimax-oimin+1;
