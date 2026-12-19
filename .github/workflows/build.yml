@@ -123,11 +123,11 @@ jobs:
           mingw-w64-x86_64-clang
           mingw-w64-x86_64-qt6-base
           mingw-w64-x86_64-qt6-tools
-          mingw-w64-x86_64-qt6-translations
           mingw-w64-x86_64-qt6-svg
           mingw-w64-x86_64-readline
           mingw-w64-x86_64-zlib
           mingw-w64-x86_64-graphviz
+# Attempt to not use mingw-w64-x86_64-qt6-translations
 
     - name: Build SWORD
       run: |
