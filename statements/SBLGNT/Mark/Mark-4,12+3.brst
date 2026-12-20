@@ -1,6 +1,6 @@
 Statement Mark-4,12+3 connects
- SBLGNT Mark 4:12+3 4:12-11 (9840-9919, length 80) with
- LXX Isaiah 6:9+39 6:10 (12447-12682, length 236) based on
+ SBLGNT Mark 4:12+3 4:12 (9840-9930, length 91) with
+ LXX Isaiah 6:9+63 6:10 (12471-12682, length 212) based on
   introduction 4:12 4:12-91 (9837-9839, length 3) a-z form ina that
    declares a quotation with 'ινα' moreover
   fragment 4:12+3 4:12-64 (9840-9866, length 27) a-z form blepontesblepvsikaimhidvsin
@@ -19,5 +19,8 @@ Statement Mark-4,12+3 connects
     verbatim and
   fragment 4:12+68 4:12-11 (9905-9919, length 15) a-z form epistrecvsinkai
    matches LXX Isaiah 6:10+156 6:10-13 (12655-12669, length 15) a-z form epistrecvsinkai
-    verbatim
-  providing an overall cover of 82.50%.
+    verbatim and
+  fragment 4:12+88 4:12 (9925-9930, length 6) a-z form aytois
+   matches LXX Isaiah 6:10+178 6:10 (12677-12682, length 6) a-z form aytoys
+    differing by 40.00%
+  providing an overall cover of 79.12%.
