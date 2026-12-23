@@ -69,6 +69,16 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="2026-12-23" date="2026-12-23">
+    <url type="details">https://github.com/kovzol/bibref/commits/594b98956fb7eeff1e3f00c8d4d1ab6cb0796727</url>
+      <description>
+        <p>Release description</p>
+          <ul>
+            <li>Fix some entries in the BRST database</li>
+            <li>Unify and improve statement diagrams</li>
+          </ul>
+      </description>
+    </release>
     <release version="2026-11-22" date="2026-11-22">
     <url type="details">https://github.com/kovzol/bibref/commits/c0afd320512f797ec6a683518cadb012d6e63172</url>
       <description>
