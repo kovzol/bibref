@@ -85,9 +85,9 @@ modules:
     sources:
       # - type: git
       # url: https://github.com/kovzol/bibref
-      # tag: 2026-11-22 # does not yet exist
+      # tag: 2026-12-23 # does not yet exist
       - type: archive
-        url: https://github.com/kovzol/bibref/archive/73dfb2001afd0425873a5a7f9b822e159005e359.zip
-        sha256: a2b4f3e943a8af72d1290e21c8f9663246559e406b95495bacee9d990de4c68c
+        url: https://github.com/kovzol/bibref/archive/0589881f76a33927d386c547def5700db56f608c.zip
+        sha256: d0ea5a1cdbf37966a3c840150df55844c34f6d23fa3bd4471ef499d7120d13d9
     post-install:
       - mv /app/tmp/.sword/* /app/share/sword
