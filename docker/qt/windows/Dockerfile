@@ -183,7 +183,7 @@ RUN sed -i '/^[[:space:]]*find_package[[:space:]]*(ICU[[:space:]]\+REQUIRED[[:sp
 WORKDIR /build/bibref/qt
 RUN mkdir build
 WORKDIR build
-RUN cmake .. -G Ninja \
+RUN PKG_CONFIG_SYSROOT_DIR=/opt cmake .. -G Ninja \
         -DCMAKE_TOOLCHAIN_FILE=/build/toolchain-mingw64.cmake \
         -DCMAKE_INSTALL_PREFIX=/opt/mingw64 \
         -DWEBENGINE=OFF \
