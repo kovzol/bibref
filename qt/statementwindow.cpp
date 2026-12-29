@@ -9,6 +9,7 @@
 #include <QtWidgets>
 
 #include <string>
+#include <clocale>
 #include <boost/algorithm/string/trim.hpp>
 #include <boost/algorithm/string/predicate.hpp>
 #include <boost/algorithm/string/split.hpp>
@@ -399,7 +400,16 @@ void StatementWindow::parse()
 
 void StatementWindow::analyze()
 {
-    char* output = brst_scan_string((char*)editor->toPlainText().toStdString().c_str(), 0, 0, 0, 0, 0, 0);
+    const string input = editor->toPlainText().toStdString();
+    const char* currentNumericLocale = std::setlocale(LC_NUMERIC, nullptr);
+    const string savedNumericLocale = currentNumericLocale ? currentNumericLocale : "C";
+    char* output = nullptr;
+    if (std::setlocale(LC_NUMERIC, "C")) {
+        output = brst_scan_string(const_cast<char*>(input.c_str()), 0, 0, 0, 0, 0, 0);
+        std::setlocale(LC_NUMERIC, savedNumericLocale.c_str());
+    } else {
+        output = brst_scan_string(const_cast<char*>(input.c_str()), 0, 0, 0, 0, 0, 0);
+    }
     string output_s(output);
     vector<string> statementAnalysis;
     boost::split(statementAnalysis, output_s, boost::is_any_of("\n"));
