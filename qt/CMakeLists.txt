@@ -185,7 +185,8 @@ add_custom_command(TARGET bibref-qt POST_BUILD COMMAND cp "${CMAKE_SOURCE_DIR}/q
 
 install(TARGETS bibref-qt DESTINATION "${CMAKE_BINARY_DIR}/${HTML_BUILD_DIR}")
 install(FILES ${CMAKE_BINARY_DIR}/bibref-qt.data ${CMAKE_BINARY_DIR}/bibref-qt.html ${CMAKE_SOURCE_DIR}/qtlogo.svg
-  ${CMAKE_BINARY_DIR}/qtloader.js DESTINATION "${CMAKE_BINARY_DIR}/${HTML_BUILD_DIR}")
+  ${CMAKE_BINARY_DIR}/qtloader.js ${CMAKE_CURRENT_SOURCE_DIR}/LiberationSerif-OFL.txt
+  DESTINATION "${CMAKE_BINARY_DIR}/${HTML_BUILD_DIR}")
 
 else()
 target_link_libraries(bibref-qt PRIVATE
@@ -215,7 +216,7 @@ install(
 install(TARGETS bibref-qt DESTINATION bin)
 
 # Copy translations and logo:
-install(FILES ${QM_FILES} ../logo-Psalm40-192.png DESTINATION share/bibref-qt)
+install(FILES ${QM_FILES} ../logo-Psalm40-192.png LiberationSerif-OFL.txt DESTINATION share/bibref-qt)
 
 # Create desktop icon:
 install(FILES ../logo-Psalm40-128.png DESTINATION share/icons/hicolor/128x128/apps RENAME io.github.kovzol.bibref.png)
