@@ -160,40 +160,41 @@ jobs:
 #        CC=clang CXX=clang++ cmake -G "MinGW Makefiles" ..
 #        mingw32-make
 
-  mac:
-    runs-on: macos-latest
-    steps:
-    - uses: actions/checkout@v1
-    - name: prerequisites
-      run: brew install boost graphviz # cmake
-    - name: Build SWORD
-      run: |
-        curl -O https://www.crosswire.org/ftpmirror/pub/sword/source/v1.9/sword-1.9.0.tar.gz
-        tar xzf sword-1.9.0.tar.gz
-        cd sword-1.9.0
-        ./configure
-        make
-        sudo make install
-    - name: prerequisites-pbrst
-      run: |
-        brew install bison m4
-        echo 'export PATH="$(brew --prefix bison)/bin:$PATH"' >> /Users/runner/.bash_profile
-        echo 'export PATH="$(brew --prefix m4)/bin:$PATH"' >> /Users/runner/.bash_profile
-    - name: Build bibref
-      run: |
-        mkdir build
-        cd build
-        . /Users/runner/.bash_profile
-        cmake ..
-        sudo make install
-    - name: prerequisites-qt
-      run: |
-        brew install qt
-    - name: Build bibref-qt
-      run: |
-        cd qt
-        mkdir build
-        cd build
-        . /Users/runner/.bash_profile
-        cmake -DWEBENGINE=ON ..
-        make
+# FIXME: This platform seems to have permanent issues with GitHub Actions. Now disabled.
+#  mac:
+#    runs-on: macos-latest
+#    steps:
+#    - uses: actions/checkout@v1
+#    - name: prerequisites
+#      run: brew install boost graphviz # cmake
+#    - name: Build SWORD
+#      run: |
+#        curl -O https://www.crosswire.org/ftpmirror/pub/sword/source/v1.9/sword-1.9.0.tar.gz
+#        tar xzf sword-1.9.0.tar.gz
+#        cd sword-1.9.0
+#        ./configure
+#        make
+#        sudo make install
+#    - name: prerequisites-pbrst
+#      run: |
+#        brew install bison m4
+#        echo 'export PATH="$(brew --prefix bison)/bin:$PATH"' >> /Users/runner/.bash_profile
+#        echo 'export PATH="$(brew --prefix m4)/bin:$PATH"' >> /Users/runner/.bash_profile
+#    - name: Build bibref
+#      run: |
+#        mkdir build
+#        cd build
+#        . /Users/runner/.bash_profile
+#        cmake ..
+#        sudo make install
+#    - name: prerequisites-qt
+#      run: |
+#        brew install qt
+#    - name: Build bibref-qt
+#      run: |
+#        cd qt
+#        mkdir build
+#        cd build
+#        . /Users/runner/.bash_profile
+#        cmake -DWEBENGINE=ON ..
+#        make
