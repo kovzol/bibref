@@ -61,6 +61,9 @@ VisualizeWindow::VisualizeWindow(QWidget *parent, string input)
 #endif
         {
         // QtSvg may not resolve Graphviz's "Times,serif" family list properly.
+#ifdef __EMSCRIPTEN__
+        const QString diagramFont = "Liberation Serif";
+#else
         const QFontDatabase fontDatabase;
         const QStringList availableFonts = fontDatabase.families();
         const QStringList preferredFonts = {
@@ -74,6 +77,7 @@ VisualizeWindow::VisualizeWindow(QWidget *parent, string input)
                 break;
             }
         }
+#endif
         boost::replace_all(svg_s, "font-family=\"Times,serif\"",
                            "font-family=\"" + diagramFont.toStdString() + "\"");
         tile->load(QByteArray::fromStdString(svg_s));
