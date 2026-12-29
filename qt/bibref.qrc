@@ -6,10 +6,10 @@
         <file>qtbase_de.qm</file>
         <file>KoineGreekBibref.ttf</file>
         <file>Inconsolata.ttf</file>
-        <file>LiberationSerif-Regular.ttf</file>
-        <file>LiberationSerif-Bold.ttf</file>
-        <file>LiberationSerif-Italic.ttf</file>
-        <file>LiberationSerif-BoldItalic.ttf</file>
+        <file>NimbusRoman-Regular.otf</file>
+        <file>NimbusRoman-Bold.otf</file>
+        <file>NimbusRoman-Italic.otf</file>
+        <file>NimbusRoman-BoldItalic.otf</file>
         <file>qtlogo.svg</file>
         <file>icons/application-exit.svg</file>
         <file>icons/document-new.svg</file>

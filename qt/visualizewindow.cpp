@@ -62,7 +62,7 @@ VisualizeWindow::VisualizeWindow(QWidget *parent, string input)
         {
         // QtSvg may not resolve Graphviz's "Times,serif" family list properly.
 #ifdef __EMSCRIPTEN__
-        const QString diagramFont = "Liberation Serif";
+        const QString diagramFont = "Nimbus Roman";
 #else
         const QFontDatabase fontDatabase;
         const QStringList availableFonts = fontDatabase.families();

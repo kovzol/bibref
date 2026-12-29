@@ -127,10 +127,10 @@ int main(int argc, char *argv[])
     if (typewriterFont != -1) {
         std::cout << "Inconsolata font loaded" << endl;
     }
-    for (const QString &fontFile : {":/LiberationSerif-Regular.ttf",
-                                    ":/LiberationSerif-Bold.ttf",
-                                    ":/LiberationSerif-Italic.ttf",
-                                    ":/LiberationSerif-BoldItalic.ttf"}) {
+    for (const QString &fontFile : {":/NimbusRoman-Regular.otf",
+                                    ":/NimbusRoman-Bold.otf",
+                                    ":/NimbusRoman-Italic.otf",
+                                    ":/NimbusRoman-BoldItalic.otf"}) {
         QFontDatabase::addApplicationFont(fontFile);
     }
 
